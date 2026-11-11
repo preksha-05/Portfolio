@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Project — Preksha Anand</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Same language as the home page: white walls, soft moving light, liquid glass, blues and greens.
+   Every page is built from PAGES below: open project.html?p=<id> */
+:root{--f-sans:"IBM Plex Sans",system-ui,sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,monospace;--max:1180px;--pa:#0d9488;
+  --void:#fbfaf7;--line:#e3dfd6;--bone:#111214;--dim:#5b5e65;--faint:#9b9da2;--body:#2a2c30;
+  --glass:rgba(255,255,255,.3);--rim:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.5),inset 0 16px 26px -20px #fff,inset 0 -18px 30px -22px rgba(255,255,255,.8);
+  --lift:0 22px 46px -22px rgba(8,70,90,.3),0 3px 10px -2px rgba(8,70,90,.07)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--f-sans);font-size:17.5px;line-height:1.7;-webkit-font-smoothing:antialiased;background:var(--void);color:var(--bone)}
+h1,h2,h3,p,ul,figure,dl,dd{margin:0}
+a{color:inherit}
+img,video{max-width:100%;display:block}
+::selection{background:#111214;color:#fff}
+.wrap{width:min(100%,var(--max));margin:0 auto;padding-inline:max(20px,4vw)}
+.label{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+
+/* soft light drifting behind the page, for the glass to catch */
+#aura{position:fixed;inset:-10vmax;z-index:-1;pointer-events:none;filter:blur(60px) saturate(1.2);opacity:.5}
+#aura i{position:absolute;border-radius:50%;mix-blend-mode:multiply}
+#aura i:nth-child(1){width:46vmax;height:46vmax;left:6%;top:10%;background:radial-gradient(circle,rgba(16,185,129,.55),rgba(16,185,129,0) 65%);animation:d1 26s ease-in-out infinite alternate}
+#aura i:nth-child(2){width:52vmax;height:52vmax;right:4%;top:32%;background:radial-gradient(circle,rgba(14,165,233,.5),rgba(14,165,233,0) 65%);animation:d2 32s ease-in-out infinite alternate}
+#aura i:nth-child(3){width:40vmax;height:40vmax;left:30%;bottom:4%;background:radial-gradient(circle,rgba(37,99,235,.42),rgba(37,99,235,0) 65%);animation:d3 29s ease-in-out infinite alternate}
+@keyframes d1{to{transform:translate(18vw,22vh) scale(1.15)}}@keyframes d2{to{transform:translate(-22vw,-14vh) scale(.9)}}@keyframes d3{to{transform:translate(14vw,-26vh) scale(1.2)}}
+
+/* glass, as on the home page */
+.glass{position:relative;isolation:isolate;border-radius:28px;background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.9) brightness(1.04);backdrop-filter:blur(18px) saturate(1.9) brightness(1.04);box-shadow:var(--rim),var(--lift)}
+.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.3px;pointer-events:none;
+  background:linear-gradient(140deg,#fff,rgba(255,255,255,.25) 32%,rgba(255,255,255,.08) 55%,rgba(255,255,255,.7) 85%,rgba(255,255,255,.95));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+
+header{position:sticky;top:0;z-index:20;background:rgba(251,250,247,.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);border-bottom:1px solid rgba(17,18,20,.06)}
+header .wrap{display:flex;align-items:center;gap:18px;min-height:56px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--f-mono);font-weight:600;font-size:14px;text-decoration:none}
+.logo b{display:grid;place-items:center;width:28px;height:28px;border:1px solid var(--bone);font-family:var(--f-sans);font-weight:500;font-size:13px}
+header nav{margin-left:auto;display:flex;gap:4px}
+header nav a{font-family:var(--f-mono);font-size:13px;text-decoration:none;color:var(--dim);padding:6px 12px;border-radius:999px;transition:background .25s,color .25s}
+header nav a:hover{color:#fff;background:#111214}
+.progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,#0f9d58,#0891b2,#2563eb)}
+
+.hero{padding-block:clamp(56px,8vw,110px) clamp(20px,3vw,40px)}
+.crumb{font-family:var(--f-mono);font-size:13px;color:var(--dim)}
+.crumb a{text-decoration:none;border-bottom:1px solid var(--faint)}
+.crumb b{color:color-mix(in srgb,var(--pa) 75%,#000);font-weight:600}
+.hero h1{margin-top:20px;font-weight:500;font-size:clamp(52px,9vw,140px);line-height:.9;letter-spacing:-.055em;text-wrap:balance}
+.hero .lede{margin-top:24px;max-width:36ch;font-size:clamp(20px,2.1vw,28px);line-height:1.38;font-weight:500;letter-spacing:-.01em;text-wrap:pretty}
+.hero .lede em{font-style:normal;background:linear-gradient(100deg,#0f9d58,#0891b2,#2563eb);-webkit-background-clip:text;background-clip:text;color:transparent}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(36px,5vw,56px);padding:8px 26px}
+.facts div{padding:16px 18px 16px 0;border-bottom:1px solid rgba(17,18,20,.07)}
+.facts div:nth-last-child(-n+1){border-bottom:0}
+.facts dt{font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.facts dd{margin-top:5px;font-size:15px;line-height:1.45}
+.facts .wide{grid-column:span 2}.facts .full{grid-column:1/-1}
+.cover{margin-top:clamp(28px,4vw,48px)}
+.cover img,.cover .ph{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 35%}
+.duo{margin-top:clamp(28px,4vw,48px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,22px);align-items:start}
+
+/* photos sit in glass frames */
+.frame{padding:10px;border-radius:28px}
+.frame img,.frame video,.frame .ph{width:100%;border-radius:20px;background:rgba(255,255,255,.4)}
+.frame img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.frame:hover img{transform:scale(1.012)}
+.frame figcaption{padding:10px 8px 2px;font-family:var(--f-mono);font-size:12px;color:var(--dim)}
+
+/* the write-up */
+.body{padding-block:clamp(48px,6vw,90px)}
+.col{max-width:760px;margin-inline:auto}
+.col>*+*{margin-top:20px}
+.col p{color:var(--body)}
+.col .big{font-size:clamp(21px,2vw,27px);line-height:1.45;color:var(--bone);font-weight:500;letter-spacing:-.01em}
+.col h2{margin-top:clamp(56px,7vw,88px);display:flex;align-items:baseline;gap:16px;font-weight:500;font-size:clamp(32px,3.8vw,52px);line-height:1;letter-spacing:-.04em}
+.col h2::before{content:"";flex:0 0 auto;width:10px;height:10px;border-radius:50%;align-self:center;background:linear-gradient(135deg,#0f9d58,#0891b2,#2563eb);box-shadow:0 0 0 4px rgba(13,148,136,.12)}
+.col h2 small{font-family:var(--f-mono);font-weight:500;font-size:13px;letter-spacing:.12em;color:var(--dim)}
+.col h3{margin-top:34px;font-size:20px;font-weight:600;line-height:1.3}
+.col .meta{font-family:var(--f-mono);font-size:13px;color:var(--dim)}
+.col .meta b{color:var(--bone);font-weight:500}
+.col ul{padding-left:1.1em;color:var(--body)}
+.col li+li{margin-top:8px}
+.col li b{color:var(--bone);font-weight:600}
+.learn{padding:16px 22px 18px;border-radius:22px}
+.learn span{display:block;font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:color-mix(in srgb,var(--pa) 75%,#000)}
+.learn p{margin-top:4px;color:var(--bone);font-weight:500}
+.quote{font-size:clamp(26px,3vw,40px);line-height:1.25;font-weight:500;letter-spacing:-.025em;color:var(--bone);text-wrap:balance;padding-top:8px}
+.quote::before{content:"“";display:block;font-size:2.2em;line-height:.6;background:linear-gradient(135deg,#0f9d58,#0891b2,#2563eb);-webkit-background-clip:text;background-clip:text;color:transparent}
+.col figure{margin-block:34px!important}
+.col figure.wide{width:min(100vw - 2*max(20px,4vw),1100px);margin-left:50%;transform:translateX(-50%)}
+.col figure img{aspect-ratio:auto;max-height:86vh;object-fit:cover}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,22px);align-items:start;width:min(100vw - 2*max(20px,4vw),1100px);margin-left:50%;transform:translateX(-50%);margin-block:34px!important}
+.pair .frame img,.pair .frame video{aspect-ratio:3/4;object-fit:cover;width:100%;border-radius:20px}
+.pair .frame.land img{aspect-ratio:auto}
+.col figure.tall{max-width:520px;margin-inline:auto}.col figure.tall img{max-height:none}
+.col figure.film{max-width:420px;margin-inline:auto}.col figure.film.land{max-width:none}.film video{max-height:80vh;margin-inline:auto;background:transparent}
+.duo .frame img{aspect-ratio:7/10;object-fit:cover}
+.row3{grid-template-columns:repeat(3,1fr)}
+.ph{display:grid;place-items:center;text-align:center;aspect-ratio:3/2;border:1.5px dashed var(--faint);font-family:var(--f-mono);font-size:12.5px;color:var(--dim);padding:16px}
+.credits{margin-top:clamp(56px,7vw,88px)!important;padding:22px 26px;border-radius:24px}
+.credits span{display:block;font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.credits p{margin-top:6px;font-size:18px;font-weight:500;color:var(--bone)}
+
+.next{padding-block:clamp(40px,6vw,90px)}
+.next a{display:block;text-decoration:none;padding:clamp(22px,3vw,40px);border-radius:32px;transition:translate .6s cubic-bezier(.2,.9,.25,1.2)}
+.next a:hover{translate:0 -4px}
+.next h2{margin-top:10px;font-weight:500;letter-spacing:-.05em;font-size:clamp(40px,7vw,100px);line-height:.95}
+.next a:hover h2{background:linear-gradient(100deg,#0f9d58,#0891b2,#2563eb);-webkit-background-clip:text;background-clip:text;color:transparent}
+footer{padding-block:24px;font-family:var(--f-mono);font-size:12px;color:var(--faint)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(17,18,20,.08);padding-top:20px}
+@media (max-width:860px){.facts{grid-template-columns:1fr 1fr;padding:6px 18px}.facts .wide{grid-column:1/-1}header nav{display:none}.duo,.pair{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){#aura i{animation:none}.frame img{transition:none}}
+</style>
+</head>
+<body>
+<div id="aura" aria-hidden="true"><i></i><i></i><i></i></div>
+<header><div class="wrap">
+  <a class="logo" href="index.html"><b>PA</b>preksha.anand</a>
+  <nav><a href="index.html#work">work</a><a href="index.html#contact">contact</a></nav>
+  <span class="progress" id="progress"></span>
+</div></header>
+<main id="page"></main>
+<footer><div class="wrap"><span>Made of light and water</span><span>© 2026 Preksha Anand</span></div></footer>
+
+<script>
+/* =====================================================================
+   EDIT ME. One entry per project; open it with project.html?p=<id>
+   Top of the page: either cover:'path.jpg' (one wide photo) or hero:[[path,caption],[path,caption]] (two side by side)
+   Blocks, in order:
+     ['h2', 'Title', 'small label']   section heading
+     ['h3', 'Title']                  sub-heading
+     ['p', 'text']   ['big', 'text']  paragraphs
+     ['meta', 'Object: <b>…</b>']     small mono line
+     ['learn', 'text']                a "Learning" callout
+     ['list', ['…','…']]              bullet list (use <b>…</b> for bold)
+     ['quote', 'text']                a large line
+     ['img', 'path.jpg', 'caption', 'tall']   photo in the text column ('tall' keeps an upright photo narrower)
+     ['wide', 'path.jpg', 'caption']  photo wider than the text
+     ['pair', [path,caption], [path,caption]]   two (or three) photos side by side; an .mp4 here plays silently on a loop
+     ['video', 'film.mp4', 'poster.jpg', 'caption', 'land']   ('land' for a landscape video)
+     ['credits', 'label', 'names']
+   A photo that isn't uploaded yet shows a dashed box naming the file it expects.
+   ===================================================================== */
+const PAGES={
+  invisible:{
+    title:'The Invisible Boundaries', area:'Experience Design', accent:'#0284c7', year:'2025',
+    lede:'An exploration of social exclusion through everyday spaces.',
+    cover:'img/projects/invisible/team.jpg',
+    facts:[['Client','Academic'],['Year','2025'],['Category','Experience Design'],['Duration','1 week'],
+           ['Type of work','Social Research · Critical Design · Spatial Installation','wide'],['Context','Science & Liberal Arts','wide'],
+           ['Focus areas','Social Inclusion · Class · Spatial Exclusion','wide'],['Medium','Interactive Installation','wide']],
+    blocks:[
+      ['h2','Project overview'],
+      ['big','As part of the Science and Liberal Arts course, we explored how society treats people differently based on their identities and socioeconomic backgrounds. We questioned how spaces that are supposedly open to everyone can still make certain people feel unwelcome, excluded, or out of place.'],
+      ['p','Exclusion isn’t always communicated through signs, rules, or explicit restrictions. Sometimes, it is embedded in the design of a space, its social expectations, and the invisible boundaries that determine who belongs.'],
+      ['p','Through two installation concepts, we explored how these boundaries operate in both public and private spaces.'],
+      ['h2','The Unreachable','01 · public spaces'],
+      ['p','Malls and high-end retail stores are designed as public-facing spaces, seemingly accessible to everyone. Yet, the experience of these spaces is not the same for everyone. A person from a lower economic background may enter a mall, but rarely experiences it with the same freedom and sense of belonging as someone who can afford what it offers.'],
+      ['p','We questioned this contradiction through an installation depicting a hand reaching out towards aspirational products such as perfumes, watches, shoes, fast food, and iPhones. A transparent yet visible barrier separates the hand from the objects, making them physically visible but perpetually unreachable.'],
+      ['img','img/projects/invisible/unreachable.jpg','“Why is it so hard to reach?” · the hand, the barrier and the things beyond it','tall'],
+      ['video','img/projects/invisible/film.mp4','img/projects/invisible/film-poster.jpg','The Unreachable in use','land'],
+      ['p','The installation questions whether a space can truly be public when its design, social codes, and economic expectations make some people feel that they do not belong.'],
+      ['h2','The Uninvited','02 · private spaces'],
+      ['p','The second installation explored the conditional belonging of domestic workers within the homes they help maintain.'],
+      ['p','A domestic worker cooks, cleans, serves, and becomes deeply involved in the everyday functioning of a household. She may even be treated as part of the family. Yet, when guests arrive, her position quietly shifts. She prepares the food, serves everyone, clears the table, and eventually has her tea or meal separately, often in the kitchen.'],
+      ['p','We recreated a living-room scene where a family enjoys tea and snacks, while the domestic worker sits in a distant corner, able to see the gathering but never truly participate in it. The objects and refreshments carry traces of her labour, yet she remains excluded from the very experience she helped create.'],
+      ['wide','img/projects/invisible/uninvited.jpg','The living room: chairs, a rug, tea for the family'],
+      ['img','img/projects/invisible/sit-here.jpg','“Sit here.” · her seat, a little apart, with her own cup','tall'],
+      ['pair',['img/projects/invisible/visitors-1.jpg','From the corner seat, the gathering is close, but not hers','land'],['img/projects/invisible/visitors-2.jpg','Visitors moving between the two installations','land']],
+      ['p','A seemingly ordinary domestic arrangement becomes an invisible boundary within a private space, questioning the difference between being present and being included.'],
+      ['h2','The larger question'],
+      ['quote','If someone is allowed into a space but never made to feel that they belong, is that space truly inclusive?'],
+    ]},
+
+  walls:{
+    title:'The Walls', area:'Experience Design', accent:'#059669', year:'2025',
+    lede:'An exploration of presence, absence, intimacy, and the spaces in between.',
+    hero:[['img/projects/walls/poster.jpg','The Living Wall · exhibit poster'],['img/projects/walls/hand-shadow.jpg','A visitor’s hand on the wall, seen from outside']],
+    facts:[['Client','Academic'],['Year','2025'],['Category','Experience Design'],['Duration','1 week'],
+           ['Type of work','Spatial Design · Sound Design · Interactive Installation','wide'],['Context','Science & Liberal Arts','wide'],
+           ['Inspiration','Mathilukal by Vaikom Muhammad Basheer','wide'],['Medium','Immersive Spatial Installation','wide'],
+           ['Focus areas','Presence · Absence · Intimacy · Isolation','full']],
+    blocks:[
+      ['h2','Project overview'],
+      ['big','Inspired by The Walls (Mathilukal) by Vaikom Muhammad Basheer, this project explores the paradox of human connection in the presence of physical separation.'],
+      ['p','The novella follows a prisoner who develops an intimate relationship with a woman, Narayani, imprisoned on the other side of a wall. Although they never see each other, their conversations create a deep emotional connection. The wall separates their bodies but becomes the very medium through which their relationship grows. Their voices, shared thoughts, and anticipation make someone physically absent feel remarkably present.'],
+      ['video','img/projects/walls/film.mp4','img/projects/walls/film-poster.jpg','The installation, with its soundscape · turn the sound on'],
+      ['h2','The installation'],
+      ['p','We translated this idea into an enclosed, circular installation where the walls themselves become living surfaces, carrying fragments of conversations between the two characters.'],
+      ['wide','img/projects/walls/outside.jpg','Outside the wall: the conversation reaches you only in pieces'],
+      ['p','The experience changes depending on which side of the wall you occupy. From the inside, visitors can read the complete conversations, revealing the emotional depth and intimacy developing between the characters. From the outside, the same text appears fragmented and disconnected, reduced to isolated words without context or meaning.'],
+      ['pair',['img/projects/walls/inside.jpg','Inside: the full conversation, close enough to read'],['img/projects/walls/hands-on-cloth.jpg','Hands meeting through the cloth'],['img/projects/walls/the-space.jpg','The wall in the room, before the lights went down']],
+      ['p','The surrounding soundscape recreates the world beyond the prison — roads, everyday activities, and fragments of life that the prisoner can hear, imagine, and long for, but cannot physically experience. Hand movements and gestures represent the emotional intimacy between the characters, allowing a connection to emerge through touch and movement despite their physical separation.'],
+      ['img','img/projects/walls/making.jpg','Putting the projection and sound together'],
+      ['h2','The underlying thought'],
+      ['p','The beauty of their relationship lies in its incompleteness. They never meet, and their connection exists entirely through imagination, anticipation, and conversation. Ironically, when the prisoner is finally released, the possibility of this relationship disappears. The wall that once kept them apart was also what brought them together.'],
+      ['quote','Sometimes, the presence of someone is felt most deeply through their absence.'],
+      ['credits','The Living Wall, an exhibit by','Chirag · Dharvi · Hrithwik · Rishika · Preksha · Sowmya · Yashwant'],
+    ]},
+
+  rapid:{
+    title:'Rapid Prototyping', area:'Experience Design', accent:'#65a30d', year:'2025',
+    lede:'Designing experiences that make you feel something.',
+    cover:'img/covers/10-rapid-cover.jpg',
+    facts:[['Client','Academic'],['Year','2025'],['Category','Experience Design'],['Duration','2 weeks'],
+           ['Type of work','Rapid Prototyping · Interaction Design · Spatial Installation','wide'],['Focus areas','Affect · Human Behaviour · Sensory Experiences · Experimentation','wide'],
+           ['Tools & materials','Arduino · Motors · Sound · Physical Materials · Interactive Prototyping','wide'],['Context','Intensive workshop','wide']],
+    blocks:[
+      ['h2','Overview'],
+      ['big','A two-week intensive workshop with a visiting faculty, where we were given a series of constraints every day and challenged to translate them into experiences that evoke specific emotions or feelings.'],
+      ['p','Working within extremely short timelines of approximately 4–5 hours per exercise, we explored how objects, sounds, interactions, and spatial interventions could influence human emotions. The emphasis was not on arriving at a perfect solution but on experimenting quickly, testing ideas with people, observing their responses, and iterating.'],
+      ['p','Each exercise pushed us to think beyond conventional design outcomes and explore the emotional potential of everyday objects and overlooked spaces.'],
+
+      ['h2','Disgust','01'],
+      ['meta','Object: <b>Headphones</b> · Emotion: <b>Disgust</b>'],
+      ['p','I began by identifying common triggers of disgust — unpleasant textures, bodily fluids, odours, and sounds such as chewing, slurping, and vomiting. The challenge was to translate these triggers into an interaction using headphones.'],
+      ['h3','Iteration 1 — Touch'],
+      ['p','I applied mustard sauce to the inner ear cushions and played loud music to attract passersby. The intention was for people to discover the sticky substance unexpectedly. However, responses were inconsistent. Some didn’t notice it, while others mistook it for sweat or water.'],
+      ['h3','Iteration 2 — Visual Association'],
+      ['p','I placed a realistic clay representation of poop beside the headphones. This immediately repelled people, but it also discouraged them from interacting with the installation altogether.'],
+      ['img','img/projects/rapid/disgust.jpg','Iteration 2 · the headphones, with a clay companion','tall'],
+      ['h3','Iteration 3 — Sound and Surprise'],
+      ['p','For the final iteration, I returned to the primary function of headphones: listening. They initially played pleasant music, attracting people to wear them. Once worn, the audio abruptly switched to unpleasant bodily sounds — chewing, slurping, farting, and other gross noises.'],
+      ['p','This produced the strongest reactions: startled expressions, awkward laughter, immediate removal, and plenty of “eww!”'],
+      ['video','img/projects/rapid/disgust.mp4','img/projects/rapid/disgust-poster.jpg','Iteration 3 · pleasant music first, then the sounds · turn the sound on','land'],
+      ['learn','Timing was more important than the trigger itself. Disgust worked best when curiosity first encouraged participation and the unpleasant stimulus arrived unexpectedly.'],
+
+      ['h2','Nostalgia','02'],
+      ['meta','Constraint: <b>Use a tabletop to evoke nostalgia.</b>'],
+      ['p','I wanted to recreate the carefree feeling of childhood — particularly those familiar drawings almost every Indian schoolchild has made at some point.'],
+      ['p','I covered an entire tabletop with paper and drew the classic childhood landscape: mountains, a river flowing between them, a sun peeking through the mountains, a little house, and trees scattered around. The drawing acted as a starting point, encouraging people to pick up a pen and scribble freely, just as they would have in school.'],
+      ['pair',['img/projects/rapid/nostalgia-drawing.jpg','Scribbling into the childhood landscape'],['img/projects/rapid/nostalgia-table.jpg','“Feel free to interact”']],
+      ['h3','Iteration 2 — Bringing Back Childhood Games'],
+      ['p','To give people more reasons to engage, I introduced familiar games usually found on the last pages of school notebooks — FLAMES, X and O, connecting dots, and other pen-and-paper games.'],
+      ['p','This changed the interaction considerably. People began gathering around the table, playing with one another, adding their own drawings, and reminiscing about school days.'],
+      ['wide','img/projects/rapid/nostalgia-crowd.jpg','People gathering around the table'],
+      ['learn','Nostalgia doesn’t always need to be triggered through photographs or memories. Sometimes, a familiar activity is enough to bring back an entire feeling. Giving people a starting point made participation easier and more spontaneous.'],
+
+      ['h2','Enchantment','03'],
+      ['meta','Constraint: <b>Transform the campus ramp into an enchanting experience.</b>'],
+      ['p','Working in pairs, we were assigned a ramp area on campus and challenged to make people feel enchanted.'],
+      ['p','Instead of using the ramp slope itself, we chose the overlooked space underneath it. Our idea was to transform an ordinary passage into a miniature surreal world, making visitors feel as though they had suddenly become smaller.'],
+      ['p','We covered the ceiling with oversized lily pads, creating the impression of a lush green canopy. Leaves were arranged at different heights, some close to the ceiling and others hanging lower, with green string-like roots descending towards the floor.'],
+      ['p','We complemented the installation with reflections of light that evoked water and a gentle soundtrack of water droplets.'],
+      ['p','The result was an unexpectedly immersive space. People slowed down, looked around, and some even lay down to experience the canopy from below.'],
+      ['pair',['img/projects/rapid/enchantment.jpg','Looking up: lily pads and reflections of water'],['img/projects/rapid/enchantment.mp4','The canopy, with the light moving over it']],
+      ['learn','Enchantment can come from changing someone’s perception of an otherwise familiar space. Rather than adding something spectacular, we altered the scale and atmosphere of an existing environment.'],
+
+      ['h2','Guilt','04'],
+      ['meta','Constraint: <b>Use the sound of the word “Hi” to make someone feel guilty.</b>'],
+      ['p','We explored how something as simple and welcoming as a greeting could become emotionally overwhelming when ignored or silenced.'],
+      ['p','We created an interactive screen filled with floating “Hi” bubbles, each containing a recording of a different person saying hello. Participants were invited to pop the bubbles and listen to the voices.'],
+      ['p','As more bubbles appeared, the screen gradually became crowded with greetings. Eventually, a “Silence All” button appeared. Before confirming, participants were asked to listen once more before silencing the voices.'],
+      ['p','Once they chose to silence them, reflective messages appeared, prompting them to reconsider the decision.'],
+      ['img','img/projects/rapid/guilt-mess.jpg','Testing in the mess · headphones on, popping the “Hi” bubbles'],
+      ['h3','What happened?'],
+      ['p','We tested the installation in three different contexts:'],
+      ['list',['<b>Mess:</b> Participants were initially confused but understood the intention after reading the final messages. Their reported guilt was relatively mild.',
+               '<b>Corridor:</b> Responses varied. One participant treated it like a game, while another connected the interaction to an ongoing protest and experienced a stronger emotional response.',
+               '<b>Studio:</b> The private setting encouraged deeper engagement. The participant independently associated silencing the voices with guilt and reported the strongest emotional response.']],
+      ['learn','The same interaction can evoke entirely different emotions depending on the environment, context, and participant’s interpretation. The space in which an experience happens is as important as the interaction itself.'],
+
+      ['h2','A fleeting moment','05'],
+      ['meta','Constraint: <b>Create a fleeting experience using a rock.</b>'],
+      ['p','Under a staircase in our academic block was a space filled with pebbles. Students passed by it every day, rarely stopping to notice it. We wanted to create a small moment of wonder in this otherwise overlooked space.'],
+      ['p','Our idea was simple: make an ordinary rock levitate.'],
+      ['p','Using an Arduino and a motor mechanism mounted along the staircase handrail, we made a single pebble move up and down, appearing to rise out of the pool of stones and travel towards the top of the staircase before returning.'],
+      ['p','There was no elaborate interaction, instruction, or prolonged engagement. Just an unexpected movement that made someone pause, look twice, experience a moment of amazement, and continue with their day.'],
+      ['video','img/projects/rapid/fleeting.mp4','img/projects/rapid/fleeting-poster.jpg','A fleeting moment · the pebble rising out of the stones'],
+      ['learn','Not every experience needs to demand attention or last a long time. Sometimes, a few seconds of unexpected wonder are enough to interrupt someone’s routine and make an otherwise ordinary moment memorable.'],
+
+      ['h2','Reflections'],
+      ['big','Looking back, what surprised me most was how quickly we could turn an idea into an experience — and how quickly our assumptions could fall apart.'],
+      ['p','Almost every project evolved after observing just a handful of people interact with it. Sometimes the intended emotion emerged, sometimes it didn’t, and sometimes participants interpreted the experience in ways we had never anticipated.'],
+      ['p','The feedback sessions were particularly valuable. We experienced each other’s installations, discussed our individual responses, and shared suggestions for improvement. It made me realise that designing an experience is not just about what I intend someone to feel, but also about what they actually feel.'],
+      ['p','These two weeks pushed me out of the hesitation that often comes with prototyping. I learnt to trust experimentation, build with whatever was available, embrace unexpected outcomes, and test ideas before becoming too attached to them.'],
+      ['quote','Most importantly, I learnt that an experience doesn’t have to be elaborate to be meaningful. Sometimes, all it takes is a sound, a familiar drawing, a change in perspective, or a rock that decides to fly.'],
+    ]},
+};
+/* ===================================================================== */
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ids=Object.keys(PAGES);
+const id=new URLSearchParams(location.search).get('p');
+const P=PAGES[id]||PAGES[ids[0]],cur=PAGES[id]?id:ids[0];
+document.documentElement.style.setProperty('--pa',P.accent);
+document.title=`${P.title} — Preksha Anand`;
+
+const photo=(src,cap)=>`<img src="${esc(src)}" alt="${esc(cap||P.title)}" loading="lazy" onerror="this.outerHTML='<div class=ph>photo coming · ${esc(src)}</div>'">`;
+// a video inside a pair plays quietly on a loop, like a moving photo
+const media=(src,cap)=>/\.mp4$/i.test(src)?`<video src="${esc(src)}" muted loop playsinline autoplay preload="metadata" aria-label="${esc(cap||P.title)}"></video>`:photo(src,cap);
+const frame=(src,cap,cls='')=>`<figure class="frame glass ${cls}">${media(src,cap)}${cap?`<figcaption>${esc(cap)}</figcaption>`:''}</figure>`;
+const B={
+  h2:(t,s)=>`<h2>${esc(t)}${s?` <small>${esc(s)}</small>`:''}</h2>`,
+  h3:t=>`<h3>${esc(t)}</h3>`,
+  p:t=>`<p>${esc(t)}</p>`,
+  big:t=>`<p class="big">${esc(t)}</p>`,
+  meta:t=>`<p class="meta">${t}</p>`,
+  learn:t=>`<div class="learn glass"><span>learning</span><p>${esc(t)}</p></div>`,
+  list:items=>`<ul>${items.map(i=>`<li>${i}</li>`).join('')}</ul>`,
+  quote:t=>`<p class="quote">${esc(t)}</p>`,
+  img:(src,cap,cls='')=>frame(src,cap,cls),
+  wide:(src,cap)=>frame(src,cap,'wide'),
+  pair:(...ims)=>`<div class="pair ${ims.length===3?'row3':''}">${ims.map(a=>frame(a[0],a[1],a[2]||'')).join('')}</div>`,
+  video:(src,poster,cap,cls='')=>`<figure class="frame glass film ${cls}"><video src="${esc(src)}" poster="${esc(poster)}" controls playsinline preload="metadata" loop></video>${cap?`<figcaption>${esc(cap)}</figcaption>`:''}</figure>`,
+  credits:(label,names)=>`<div class="credits glass"><span>${esc(label)}</span><p>${esc(names)}</p></div>`,
+};
+const nx=ids[(ids.indexOf(cur)+1)%ids.length];
+const heroTop=P.hero?`<div class="duo">${P.hero.map(([s,c])=>frame(s,c)).join('')}</div>`:P.cover?`<div class="cover">${frame(P.cover,'')}</div>`:'';
+$('#page').innerHTML=`
+<section class="hero"><div class="wrap">
+  <p class="crumb"><a href="index.html#work">${esc(P.area)}</a> · <b>${esc(P.year)}</b></p>
+  <h1>${esc(P.title)}</h1>
+  <p class="lede">${esc(P.lede)}</p>
+  <dl class="facts glass">${P.facts.map(([k,v,w])=>`<div class="${w||''}"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+  ${heroTop}
+</div></section>
+<section class="body"><div class="wrap"><div class="col">${P.blocks.map(([k,...a])=>B[k](...a)).join('')}</div></div></section>
+<section class="next"><div class="wrap"><a class="glass" href="project.html?p=${nx}"><span class="label">next project →</span><h2>${esc(PAGES[nx].title)}</h2></a></div></section>`;
+addEventListener('scroll',()=>{const h=document.documentElement;$('#progress').style.width=(scrollY/(h.scrollHeight-innerHeight)*100)+'%'},{passive:true});
+</script>
+</body>
+</html>
