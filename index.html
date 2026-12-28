@@ -269,7 +269,7 @@ function picsOf(id){const C=CASES[id],out=[...(C.lead||[]),...(C.after||[]),C.co
   return [...new Set(out.filter(s=>s&&!/\.(pdf|gif)$/i.test(s)))].slice(0,7)}
 const side=()=>`
   <div class="who"><h1><a href="#/">Preksha Anand</a></h1><p>New Media Designer + Creative Technologist</p></div>
-  <p class="bio">I design, prototype and code interactive experiences: installations, kinetic objects and phygital products that make people pause, feel, or see the familiar in a new way.</p>
+  <p class="bio">I explore the space between the physical and digital, designing and engineering interactive experiences that invite new ways of seeing, sensing and engaging with the world.</p>
   <div class="now"><span class="k">Currently</span><i aria-hidden="true"></i>${esc(CURRENTLY)}</div>
   <nav aria-label="Main"><a href="#/" data-r="work">Work</a><a href="#/about" data-r="about">About</a>${ME.resume?`<a href="${esc(ME.resume)}" target="_blank" rel="noopener">Resume ↗</a>`:''}</nav>
   <div class="contact"><span class="k">Contact</span><a href="mailto:${esc(ME.email)}">${esc(ME.email)}</a><a href="${esc(ME.linkedin)}" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/${esc(ME.github)}" target="_blank" rel="noopener">GitHub ↗</a></div>`;
